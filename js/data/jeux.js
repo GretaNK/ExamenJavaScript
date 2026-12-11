@@ -2,7 +2,7 @@
 export let jeux = [
     {
         "nom": "Minecraft",
-        "prix": "29.99",
+        "prix": 29.99,
         "categorie": "Survie"
     },
     {
@@ -22,7 +22,7 @@ export let jeux = [
     },
     {
         "nom": "GTA",
-        "prix": "59.99",
+        "prix": 59.99,
         "categorie": "Action"
     }
 ]

@@ -54,7 +54,8 @@ h1{
 }
 
 
-#formAjout{
+#formAjout,
+#modifJeuForm{
     width: 30vw;
     margin: 3rem auto;
     fieldset{
@@ -123,4 +124,13 @@ article{
 
 .jeuCorrect{
     border: solid 2px green;
+}
+
+#modifJeuForm{
+    fieldset{
+        background-color: rgb(249, 214, 149);
+        button{
+            background-color: rgb(249, 171, 75);
+        }
+    }
 }

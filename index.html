@@ -7,6 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <nav>
+
+    </nav>
+
+    <main>
+        <h1>Boutique</h1>
+
+        <form action="" id="recherche"></form>
+
+        <form action="" id="formAjout">
+
+            <label for="nom">Nom du Jeu</label>
+            <input type="text" name="nom" id="nom" required>
+
+            <label for="prix">Prix</label>
+            <input type="number" name="prix" id="prix" required>
+
+            <select name="categories" id="categorie" required>
+                <option value="" selected disabled >Choissisez la catégorie</option>
+                <option value="sport">Sport</option>
+                <option value="action">Action</option>
+                <option value="rpg">RPG</option>
+                <option value="survie">Survie</option>
+            </select>
+
+            <button type="submit">Ajouter un jeu</button>
+        </form>
+    </main>
     
     <script type="module" src="main.js"></script>
 </body>

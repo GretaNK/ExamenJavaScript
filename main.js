@@ -4,6 +4,9 @@ import { verifierPrix } from "./js/fonctions/fonctions.js";
 import { Boutique } from "./js/classes/Boutique.js";
 import Jeu from "./js/classes/Jeu.js";
 
+
+let compteur = document.getElementById("compteur");
+
 // jeux 
 
 let mesJeux = new Boutique();
@@ -29,6 +32,7 @@ function afficherJeux(){
     mesJeux.jeux.forEach((element, index) => {
         listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${index})">Supprimer</button> </article>`
     });
+    compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
 };
 
 afficherJeux();
@@ -56,4 +60,6 @@ formAjout.addEventListener("submit", function(event) {
         afficherJeux();
         formAjout.reset();
     }
-})
+    compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`;
+});
+

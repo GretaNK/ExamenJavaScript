@@ -19,7 +19,16 @@
 
         <button id="jeuCherFiltre">Afficher les jeux chers</button>
 
-        <form action="" id="filtre"></form>
+        <form action="" id="filtreCategorieForm">
+            <select name="filtreCategorie" id="filtreCategorie" required>
+                <option value="" selected disabled>Choissisez la categorie</option>
+                <option value="Sport">Sport</option>
+                <option value="Action">Action</option>
+                <option value="RPG">RPG</option>
+                <option value="Survie">Survie</option>
+            </select>
+            <button type="submit">Rechercher par categorie</button>
+        </form>
 
         <form action="" id="formAjout">
 
@@ -31,10 +40,10 @@
 
             <select name="categorie" id="categorie" required>
                 <option value="" selected disabled >Choissisez la catégorie</option>
-                <option value="sport">Sport</option>
-                <option value="action">Action</option>
-                <option value="rpg">RPG</option>
-                <option value="survie">Survie</option>
+                <option value="Sport">Sport</option>
+                <option value="Action">Action</option>
+                <option value="RPG">RPG</option>
+                <option value="Survie">Survie</option>
             </select>
 
             <button type="submit">Ajouter un jeu</button>

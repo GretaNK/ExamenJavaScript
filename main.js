@@ -30,8 +30,9 @@ let listeJeux = document.getElementById("listeJeux");
 function afficherJeux(){
     listeJeux.innerHTML = "";
     mesJeux.jeux.forEach(element => {
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`;
     });
+    
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
 };
 
@@ -68,6 +69,8 @@ formAjout.addEventListener("submit", function(event) {
         formAjout.reset();
     }
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`;
+    formAjout.reset();
+
 });
 
 // afficher jeux chers
@@ -81,11 +84,11 @@ jeuCherFiltre.addEventListener("click", function() {
         listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
     });
     compteur.textContent = `Nombre de jeux : ${jeuChers.length}`;
+    jeuCherFiltre.reset();
 });
 
 
 // ajout class jeu cher et pas cher
-
 
 let cartesJeux = document.querySelectorAll("article");
 
@@ -98,3 +101,25 @@ cartesJeux.forEach((element, index) => {
         element.classList.add("jeuCorrect");
     }
 });
+
+
+// bonus
+
+// recherche par categorie
+
+let filtreCategorieForm = document.getElementById("filtreCategorieForm");
+
+filtreCategorieForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    let categorie = document.getElementById("filtreCategorie").value;
+    let categorieRecherchee = mesJeux.jeux.filter(element => element.categorie == categorie)
+
+    listeJeux.innerHTML = "";
+
+    categorieRecherchee.forEach(element => {
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
+    });
+    compteur.textContent = `Nombre de jeux : ${categorieRecherchee.length}`;
+    filtreCategorieForm.reset();
+
+})

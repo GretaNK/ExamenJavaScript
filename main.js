@@ -30,7 +30,7 @@ let listeJeux = document.getElementById("listeJeux");
 function afficherJeux(){
     listeJeux.innerHTML = "";
     mesJeux.jeux.forEach((element, index)=> {
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${index})">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${index})" id="btnSupp">Supprimer</button> </article>`;
     });
     
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
@@ -82,26 +82,12 @@ jeuCherFiltre.addEventListener("click", function() {
     listeJeux.innerHTML = "";
     jeuChers.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${nouveauIndex})">Supprimer</button> </article>`
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     });
     compteur.textContent = `Nombre de jeux : ${jeuChers.length}`;
     jeuCherFiltre.reset();
 });
 
-
-// ajout class jeu cher et pas cher
-
-let cartesJeux = document.querySelectorAll("article");
-
-cartesJeux.forEach((element, index) => {
-    let res = verifierPrix(mesJeux.jeux[index].prix);
-
-    if(res == "Prix cher"){
-        element.classList.add("jeuCher");
-    }else{
-        element.classList.add("jeuCorrect");
-    }
-});
 
 
 // bonus
@@ -119,7 +105,7 @@ filtreCategorieForm.addEventListener("submit", function(event){
 
     categorieRecherchee.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${nouveauIndex})">Supprimer</button> </article>`
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     });
     compteur.textContent = `Nombre de jeux : ${categorieRecherchee.length}`;
     filtreCategorieForm.reset();
@@ -137,7 +123,7 @@ formRecherche.addEventListener("submit", function(event){
     let jeuDeRecherche = mesJeux.jeux.filter(element => element.nom.toLowerCase().includes(inputRecherche.value.toLowerCase()));
     jeuDeRecherche.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${nouveauIndex})">Supprimer</button> <button>Modifier</button></article>`
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     })
     compteur.textContent = `Nombre de jeux : ${jeuDeRecherche.length}`;
     formRecherche.reset();
@@ -155,7 +141,7 @@ btnTriPrix.addEventListener("click", function(event) {
     listeJeux.innerHTML = "";
     jeuxTriPrix.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${nouveauIndex})">Supprimer</button> </article>`
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     })
     compteur.textContent = `Nombre de jeux : ${jeuxTriPrix.length}`;
 })

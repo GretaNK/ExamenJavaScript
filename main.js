@@ -30,7 +30,7 @@ let listeJeux = document.getElementById("listeJeux");
 function afficherJeux(){
     listeJeux.innerHTML = "";
     mesJeux.jeux.forEach((element, index)=> {
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${index})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif" >Modifier</button><button onclick="supprimerJeu(${index})" id="btnSupp">Supprimer</button> </article>`;
     });
     
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
@@ -148,8 +148,14 @@ btnTriPrix.addEventListener("click", function(event) {
 
 // modifier un jeu
 
+let modifJeuForm = document.getElementById("modifJeuForm");
+modifJeuForm.style.display = "none";
 
+let btnModif = document.getElementById("btnModif");
 
+btnModif.addEventListener("click", function(){
+    modifJeuForm.style.display = "block";
+})
 
 
 

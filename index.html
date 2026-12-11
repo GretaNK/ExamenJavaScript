@@ -18,13 +18,16 @@
         <form action="" id="rechercheForm">
             <fieldset>
                 <input type="text" name="rechercheNom" id="rechercheNom">
-                <button type="submit">Rechercher</button>
+                <button type="submit" class="btn">Rechercher</button>
             </fieldset>
         </form>
 
-        <button id="jeuCherFiltre">Afficher les jeux chers</button>
+        <div class="boutons">
+            <button id="jeuCherFiltre" class="btn">Afficher les jeux chers</button>
 
-        <button id="triPrixBtn">Trier les jeux par prix</button>
+            <button id="triPrixBtn" class="btn">Trier les jeux par prix</button>
+        </div>
+        
 
         <form action="" id="filtreCategorieForm">
             <fieldset>
@@ -35,7 +38,7 @@
                     <option value="RPG">RPG</option>
                     <option value="Survie">Survie</option>
                 </select>
-                <button type="submit">Rechercher par categorie</button>
+                <button type="submit" class="btn">Rechercher par categorie</button>
             </fieldset>
         </form>
 
@@ -55,7 +58,7 @@
                     <option value="Survie">Survie</option>
                 </select>
 
-                <button type="submit">Ajouter un jeu</button>
+                <button type="submit" class="btn">Ajouter un jeu</button>
             </fieldset>
 
             
@@ -63,6 +66,27 @@
 
 
         <p id="compteur"></p>
+
+        <form action="" id="modifJeuForm">
+            <fieldset>
+                <p id="ancienNom"></p>
+                <label for="nouveauNom">Nom</label>
+                <input type="text" name="nouveauNom" id="nouveauNom" placeholder="Nouveau nom ..">
+
+                <p id="ancienPrix"></p>
+                <label for="nouveauPrix">Prix</label>
+                <input type="number" name="nouveauPrix" id="nouveauPrix" placeholder="Nouveau prix...">
+
+                <select name="nouvelleCat" id="nouvelleCat">
+                    <option value="Sport">Sport</option>
+                    <option value="Action">Action</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Survie">Survie</option>
+                </select>
+
+                <button type="submit" class="btn">Modifier</button>
+            </fieldset>
+        </form>
 
         <div id="listeJeux"></div>
 

@@ -139,3 +139,18 @@ formRecherche.addEventListener("submit", function(event){
     compteur.textContent = `Nombre de jeux : ${jeuDeRecherche.length}`;
     formRecherche.reset();
 })
+
+
+// trier par prix
+
+let btnTriPrix = document.getElementById("triPrixBtn");
+
+btnTriPrix.addEventListener("click", function() {
+    let jeuxTriPrix = mesJeux.jeux.sort((a, b) => a.prix - b.prix);
+
+    listeJeux.innerHTML = "";
+    jeuxTriPrix.forEach(element => {
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
+    })
+})
+

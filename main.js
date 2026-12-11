@@ -83,3 +83,18 @@ jeuCherFiltre.addEventListener("click", function() {
     compteur.textContent = `Nombre de jeux : ${jeuChers.length}`;
 });
 
+
+// ajout class jeu cher et pas cher
+
+
+let cartesJeux = document.querySelectorAll("article");
+
+cartesJeux.forEach((element, index) => {
+    let res = verifierPrix(mesJeux.jeux[index].prix);
+
+    if(res == "Prix cher"){
+        element.classList.add("jeuCher");
+    }else{
+        element.classList.add("jeuCorrect");
+    }
+});

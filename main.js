@@ -30,7 +30,7 @@ let listeJeux = document.getElementById("listeJeux");
 function afficherJeux(){
     listeJeux.innerHTML = "";
     mesJeux.jeux.forEach((element, index)=> {
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif" >Modifier</button><button onclick="supprimerJeu(${index})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button onclick="afficheFormModif(${index})" id="btnModif" >Modifier</button><button onclick="supprimerJeu(${index})" id="btnSupp">Supprimer</button> </article>`;
     });
     
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
@@ -82,7 +82,7 @@ jeuCherFiltre.addEventListener("click", function() {
     listeJeux.innerHTML = "";
     jeuChers.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button onclick="afficheFormModif(${nouveauIndex}) id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     });
     compteur.textContent = `Nombre de jeux : ${jeuChers.length}`;
     jeuCherFiltre.reset();
@@ -105,7 +105,7 @@ filtreCategorieForm.addEventListener("submit", function(event){
 
     categorieRecherchee.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button onclick="afficheFormModif(${nouveauIndex}) id="btnModif" >Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     });
     compteur.textContent = `Nombre de jeux : ${categorieRecherchee.length}`;
     filtreCategorieForm.reset();
@@ -123,7 +123,7 @@ formRecherche.addEventListener("submit", function(event){
     let jeuDeRecherche = mesJeux.jeux.filter(element => element.nom.toLowerCase().includes(inputRecherche.value.toLowerCase()));
     jeuDeRecherche.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><buttononclick="afficheFormModif(${nouveauIndex}) id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     })
     compteur.textContent = `Nombre de jeux : ${jeuDeRecherche.length}`;
     formRecherche.reset();
@@ -141,7 +141,7 @@ btnTriPrix.addEventListener("click", function(event) {
     listeJeux.innerHTML = "";
     jeuxTriPrix.forEach(element => {
         let nouveauIndex = mesJeux.jeux.findIndex(jeu => jeu.nom == element.nom);
-        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button id="btnModif">Modifier</button><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
+        listeJeux.innerHTML += `<article class="${verifierPrix(element.prix)}"> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p><button onclick="afficheFormModif(${nouveauIndex}) id="btnModif" >Modifier</buttononclick=><button onclick="supprimerJeu(${nouveauIndex})" id="btnSupp">Supprimer</button> </article>`;
     })
     compteur.textContent = `Nombre de jeux : ${jeuxTriPrix.length}`;
 })
@@ -151,12 +151,33 @@ btnTriPrix.addEventListener("click", function(event) {
 let modifJeuForm = document.getElementById("modifJeuForm");
 modifJeuForm.style.display = "none";
 
-let btnModif = document.getElementById("btnModif");
+let nouveauNom = document.getElementById("nouveauNom");
+let nouveauPrix = document.getElementById("nouveauPrix");
+let nouvelleCat = document.getElementById("nouvelleCat");
 
-btnModif.addEventListener("click", function(){
+let ancienNom = document.getElementById("ancienNom");
+let ancienPrix = document.getElementById("ancienPrix");
+let ancienneCat = document.getElementById("ancienneCat");
+
+
+function afficheFormModif(index){
     modifJeuForm.style.display = "block";
-})
 
+    ancienNom.textContent = `Nom : ${mesJeux.jeux[index].nom}`;
+    ancienPrix.textContent = `Prix : ${mesJeux.jeux[index].prix} €`;
+    ancienneCat.textContent = `Categorie : ${mesJeux.jeux[index].categorie}`;
+    
+    modifJeuForm.addEventListener("submit", function(event){
+        event.preventDefault();
+
+        mesJeux.jeux[index].nom = nouveauNom.value;
+        mesJeux.jeux[index].prix = nouveauPrix.value;
+        mesJeux.jeux[index].categorie = nouvelleCat.value;
+        afficherJeux();
+        modifJeuForm.reset();
+        modifJeuForm.style.display = "none";
+    })
+}
 
 
 
@@ -165,4 +186,5 @@ btnModif.addEventListener("click", function(){
 
 
 window.supprimerJeu = supprimerJeu;
+window.afficheFormModif = afficheFormModif;
 

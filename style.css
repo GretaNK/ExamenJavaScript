@@ -68,6 +68,9 @@ h1{
     label{
         margin: 1rem;
     }
+    p{
+        margin: 1rem;
+    }
     input{
         height: 30px;
     }
@@ -131,6 +134,9 @@ article{
         background-color: rgb(249, 214, 149);
         button{
             background-color: rgb(249, 171, 75);
+        }
+        select{
+            margin-top: 0;
         }
     }
 }

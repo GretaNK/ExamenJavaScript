@@ -35,7 +35,14 @@ function afficherJeux(){
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
 };
 
+function supprimerJeu(index){
+    mesJeux.supprimerJeu(index);
+    afficherJeux();
+    
+}
+
 afficherJeux();
+
 
 // ajouter un jeu avec le formulaire 
 

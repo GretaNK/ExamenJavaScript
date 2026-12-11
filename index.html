@@ -15,38 +15,48 @@
     <main>
         <h1>Boutique</h1>
 
-        <form action="" id="recherche"></form>
+        <form action="" id="rechercheForm">
+            <fieldset>
+                <input type="text" name="rechercheNom" id="rechercheNom">
+                <button type="submit">Rechercher</button>
+            </fieldset>
+        </form>
 
         <button id="jeuCherFiltre">Afficher les jeux chers</button>
 
         <form action="" id="filtreCategorieForm">
-            <select name="filtreCategorie" id="filtreCategorie" required>
-                <option value="" selected disabled>Choissisez la categorie</option>
-                <option value="Sport">Sport</option>
-                <option value="Action">Action</option>
-                <option value="RPG">RPG</option>
-                <option value="Survie">Survie</option>
-            </select>
-            <button type="submit">Rechercher par categorie</button>
+            <fieldset>
+                <select name="filtreCategorie" id="filtreCategorie" required>
+                    <option value="" selected disabled>Choissisez la categorie</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Action">Action</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Survie">Survie</option>
+                </select>
+                <button type="submit">Rechercher par categorie</button>
+            </fieldset>
         </form>
 
         <form action="" id="formAjout">
+            <fieldset>
+                <label for="nom">Nom du Jeu</label>
+                <input type="text" name="nom" id="nom" required>
 
-            <label for="nom">Nom du Jeu</label>
-            <input type="text" name="nom" id="nom" required>
+                <label for="prix">Prix</label>
+                <input type="number" name="prix" id="prix" required>
 
-            <label for="prix">Prix</label>
-            <input type="number" name="prix" id="prix" required>
+                <select name="categorie" id="categorie" required>
+                    <option value="" selected disabled >Choissisez la catégorie</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Action">Action</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Survie">Survie</option>
+                </select>
 
-            <select name="categorie" id="categorie" required>
-                <option value="" selected disabled >Choissisez la catégorie</option>
-                <option value="Sport">Sport</option>
-                <option value="Action">Action</option>
-                <option value="RPG">RPG</option>
-                <option value="Survie">Survie</option>
-            </select>
+                <button type="submit">Ajouter un jeu</button>
+            </fieldset>
 
-            <button type="submit">Ajouter un jeu</button>
+            
         </form>
 
 

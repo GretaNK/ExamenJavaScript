@@ -123,3 +123,19 @@ filtreCategorieForm.addEventListener("submit", function(event){
     filtreCategorieForm.reset();
 
 })
+
+// recherche par nom
+
+let inputRecherche = document.getElementById("rechercheNom");
+let formRecherche = document.getElementById("rechercheForm");
+
+formRecherche.addEventListener("submit", function(event){
+    event.preventDefault();
+    listeJeux.innerHTML = "";
+    let jeuDeRecherche = mesJeux.jeux.filter(element => element.nom.toLowerCase().includes(inputRecherche.value.toLowerCase()));
+    jeuDeRecherche.forEach(element => {
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
+    })
+    compteur.textContent = `Nombre de jeux : ${jeuDeRecherche.length}`;
+    formRecherche.reset();
+})

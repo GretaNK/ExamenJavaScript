@@ -29,8 +29,8 @@ let listeJeux = document.getElementById("listeJeux");
 
 function afficherJeux(){
     listeJeux.innerHTML = "";
-    mesJeux.jeux.forEach((element, index) => {
-        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu(${index})">Supprimer</button> </article>`
+    mesJeux.jeux.forEach(element => {
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
     });
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`
 };
@@ -68,5 +68,18 @@ formAjout.addEventListener("submit", function(event) {
         formAjout.reset();
     }
     compteur.textContent = `Nombre de jeux : ${mesJeux.nombreJeux()}`;
+});
+
+// afficher jeux chers
+
+let jeuCherFiltre = document.getElementById("jeuCherFiltre");
+
+jeuCherFiltre.addEventListener("click", function() {
+    let jeuChers = mesJeux.jeux.filter(element => element.prix > 60);
+    listeJeux.innerHTML = "";
+    jeuChers.forEach(element => {
+        listeJeux.innerHTML += `<article> <h2>${element.nom}</h2> <p>Prix : ${element.prix} €</p> <p>Categorie : ${element.categorie}</p> <p>${verifierPrix(element.prix)}</p> <button onclick="supprimerJeu()">Supprimer</button> </article>`
+    });
+    compteur.textContent = `Nombre de jeux : ${jeuChers.length}`;
 });
 

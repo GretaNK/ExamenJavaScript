@@ -32,3 +32,28 @@ function afficherJeux(){
 };
 
 afficherJeux();
+
+// ajouter un jeu avec le formulaire 
+
+let formAjout = document.getElementById("formAjout");
+
+formAjout.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // valeurs introduites 
+
+    let nom = document.getElementById("nom").value;
+    let prix = document.getElementById("prix").value;
+    let categorie = document.getElementById("categorie").value;
+
+    let doublon = mesJeux.jeux.find(element => element.nom == nom);
+    if(doublon){
+        listeJeux.innerHTML += `<p> Vous ne pouvez pas rajouter un jeu qui existe déjà.</p>`
+    }
+    if(!doublon){
+        let jeu = new Jeu(nom, prix, categorie);
+        mesJeux.ajouterJeu(jeu);
+        afficherJeux();
+        formAjout.reset();
+    }
+})

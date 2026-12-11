@@ -9,7 +9,7 @@ export class Boutique {
     }
 
     supprimerJeu(id){
-        this.jeux.splice(id), 1;
+        this.jeux.splice(id, 1);
     }
 
     afficherJeux(){
